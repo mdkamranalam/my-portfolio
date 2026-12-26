@@ -1,4 +1,8 @@
+import { useState } from "react";
+
 const Footer = () => {
+  const [copied, setCopied] = useState(false);
+
   const socialLinks = [
     {
       name: "GitHub",
@@ -20,7 +24,8 @@ const Footer = () => {
 
   const copyEmail = () => {
     navigator.clipboard.writeText("work.mdkamranalam@gmail.com");
-    alert("Email copied to clipboard! 📧");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   return (
@@ -29,70 +34,86 @@ const Footer = () => {
       className="w-full bg-black text-white bg-gradient-to-t from-black to-black/80"
     >
       {/* Contact Section */}
-      <div className="py-20 px-6 sm:px-10 lg:px-20 xl:px-32">
+      <div className="py-14 sm:py-20 px-5 sm:px-10 lg:px-20 xl:px-32">
         <div className="max-w-7xl mx-auto text-center">
           <h2
-            className="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-8
+            className="text-3xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-8
                          bg-gradient-to-r from-white via-purple-300 to-blue-300 
                          bg-clip-text text-transparent drop-shadow-2xl"
           >
             Get in Touch
           </h2>
-          <p className="text-white/70 text-lg md:text-xl mb-12 max-w-2xl mx-auto">
+          <p className="text-white/70 text-sm sm:text-lg md:text-xl mb-8 sm:mb-12 max-w-2xl mx-auto">
             Open to full-time opportunities, freelance projects, or just a chat
             about AI, fintech, or building cool stuff.
           </p>
 
           {/* Email CTA */}
-          <div className="mb-12">
+          <div className="mb-5 sm:mb-12">
             <button
               onClick={copyEmail}
-              className="group relative inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 
-               px-6 sm:px-8 py-3 sm:py-4 
-               w-full sm:w-auto max-w-sm mx-auto
+              className="group relative inline-flex items-center justify-center gap-2.5 
+               px-5 sm:px-8 py-3 sm:py-4 
+               max-w-full mx-auto
                bg-white/10 backdrop-blur-md 
                border border-white/20 rounded-full 
-               text-white text-base sm:text-lg font-medium
+               text-white text-sm sm:text-lg font-medium
                hover:bg-purple-500/20 hover:border-purple-400/50 
                hover:shadow-2xl hover:shadow-purple-500/30 
                transition-all duration-500"
             >
-              <span className="text-center break-all text-[14px] sm:text-base">
-                work.mdkamranalam@gmail.com
-              </span>{" "}
-              <svg
-                className="w-5 h-5 flex-shrink-0 group-hover:translate-x-1 transition-transform"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
-                />
-              </svg>
+              <span className="truncate">
+                {copied ? "Email copied!" : "work.mdkamranalam@gmail.com"}
+              </span>
+              {copied ? (
+                <svg
+                  className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 text-purple-300"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 group-hover:translate-x-1 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
+                  />
+                </svg>
+              )}
             </button>
           </div>
 
           {/* Resume Button in Contact */}
-          <div className="mb-12">
+          <div className="mb-8 sm:mb-12">
             <a
-              href="/resume.pdf"
+              href="/Md_Kamran_Alam_Resume.pdf"
               download="Md_Kamran_Alam_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 px-4 py-2 
-               bg-white/10 backdrop-blur-md border border-white/20 rounded-full 
-               text-white text-lg font-medium
+              className="group inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-6 sm:py-3 
+               bg-purple-600/20 sm:bg-white/10 backdrop-blur-md border border-purple-400/40 sm:border-white/20 rounded-full 
+               text-white text-sm sm:text-base font-medium
                hover:bg-purple-500/20 hover:border-purple-400/50 
                hover:shadow-2xl hover:shadow-purple-500/30 
                transition-all duration-500"
             >
-              <span className="text-sm sm:text-base">Download Resume</span>
+              <span>Download Resume</span>
               <svg
-                className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -108,20 +129,20 @@ const Footer = () => {
           </div>
 
           {/* Social Icons */}
-          <div className="flex justify-center gap-8">
+          <div className="flex justify-center gap-4 sm:gap-8">
             {socialLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative p-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl
+                className="group relative p-3.5 sm:p-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl
                            hover:bg-purple-500/20 hover:border-purple-400/50 hover:shadow-xl 
                            hover:shadow-purple-500/30 hover:-translate-y-2 transition-all duration-500"
                 aria-label={link.name}
               >
                 <svg
-                  className="w-8 h-8 text-white/80 group-hover:text-purple-300 transition-colors"
+                  className="w-6 h-6 sm:w-8 sm:h-8 text-white/80 group-hover:text-purple-300 transition-colors"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >

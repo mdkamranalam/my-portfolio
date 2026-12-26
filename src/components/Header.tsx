@@ -14,12 +14,12 @@ const Header = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-sm border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 py-5">
+      <div className="max-w-7xl mx-auto px-5 sm:px-10 lg:px-20 py-4 sm:py-5">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a
             href="/"
-            className="text-2xl sm:text-3xl font-bold text-white hover:text-purple-300 transition-colors"
+            className="text-xl sm:text-3xl font-bold text-white hover:text-purple-300 transition-colors"
           >
             Portfolio
           </a>
@@ -40,8 +40,9 @@ const Header = () => {
           {/* Mobile Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white p-2"
+            className="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
             <svg
               className="w-7 h-7"
@@ -62,21 +63,31 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-lg">
-          <nav className="px-6 py-8">
-            <ul className="flex flex-col gap-6 text-center">
+        <div className="md:hidden bg-black/95 backdrop-blur-xl border-t border-white/10">
+          <nav className="px-6 py-6">
+            <ul className="flex flex-col divide-y divide-white/10">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="text-2xl text-white/90 hover:text-purple-300 transition-colors"
+                    className="block py-3.5 text-lg font-medium text-white/90 hover:text-purple-300 transition-colors"
                   >
                     {link.name}
                   </a>
                 </li>
               ))}
             </ul>
+            <a
+              href="/Md_Kamran_Alam_Resume.pdf"
+              download="Md_Kamran_Alam_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-purple-600/30 border border-purple-400/50 rounded-full text-white font-medium text-base"
+            >
+              Download Resume
+            </a>
           </nav>
         </div>
       )}
