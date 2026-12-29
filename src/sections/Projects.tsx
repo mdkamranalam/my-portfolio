@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import FinComplianceImg from "../assets/projects/fincompliance-ai.png";
 import CredixaImg from "../assets/projects/credixa_img.jpeg";
 import HemoRelayImg from "../assets/projects/hemorelay.jpeg";
+import BachatVoiceImg from "../assets/projects/bachat-voice.jpeg";
 
 const Projects = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -14,7 +15,7 @@ const Projects = () => {
           entry.target.classList.add("in-view");
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -32,10 +33,45 @@ const Projects = () => {
       image: CredixaImg,
     },
     {
+      title: "Bachat Voice",
+      description:
+        "Voice-first multilingual personal finance assistant powered by 5 Sarvam AI products (Saaras v4, Sarvam 105B, Document AI, Mayura & Bulbul v4 Flash). Speak expenses, scan bills, and hear deterministic budget insights across 11 Indian languages.",
+      tech: [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Prisma",
+        "Zod",
+        "Sarvam AI",
+        "Vercel",
+        "Render",
+      ],
+      live: "https://bachat-voice.vercel.app/",
+      github: "https://github.com/mdkamranalam/bachat-voice",
+      image: BachatVoiceImg,
+    },
+    {
       title: "HemoRelay",
       description:
         "Inter-Blood-Bank Inventory Matching, Expiry-First Rescue & Atomic Transfer Platform on AWS",
-      tech: ["React", "TypeScript", "AWS", "DynamoDB", "FastAPI", "API Gateway", "S3", "Amplify", "EventBridge", "SNS", "Cognito", "Mangum", "Lambda"],
+      tech: [
+        "React",
+        "TypeScript",
+        "AWS",
+        "DynamoDB",
+        "FastAPI",
+        "API Gateway",
+        "S3",
+        "Amplify",
+        "EventBridge",
+        "SNS",
+        "Cognito",
+        "Mangum",
+        "Lambda",
+      ],
       live: "https://hemorelay.amplify.app/",
       github: "https://github.com/mdkamranalam/hemorelay",
       image: HemoRelayImg,
@@ -161,7 +197,9 @@ const Projects = () => {
             </div>
           ))}
         </div>
-        <p className="text-center mt-8 text-sm sm:text-base text-white/60 font-medium">More projects in the pipeline — stay tuned!</p>
+        <p className="text-center mt-8 text-sm sm:text-base text-white/60 font-medium">
+          More projects in the pipeline — stay tuned!
+        </p>
       </div>
     </section>
   );
